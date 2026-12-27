@@ -192,7 +192,7 @@ function startOver() {
     render();
 }
 
-function startExample() {
+function startExample(scroll = true) {
     if (state.busy) return;
     revoke(state.person);
     revoke(state.garment);
@@ -216,7 +216,7 @@ function startExample() {
     }
     state.result = { src: EXAMPLE.result, prompt: EXAMPLE.prompt, seed: null };
     render();
-    scrollToResult();
+    if (scroll) scrollToResult();
 }
 
 function scrollToResult() {
@@ -342,7 +342,7 @@ function render() {
     if (state.garmentFromShop || state.example) {
         shopNote.hidden = false;
         shopNote.textContent = state.example
-            ? "These two sample pictures and the preview are a real recording from the live model. Clear, clearly labelled as an example."
+            ? "Sample pictures and a real preview from the live model, clearly labelled as an example."
             : "The garment was sent from a shop tab. Check the picture before you try it on.";
     } else {
         shopNote.hidden = true;
@@ -495,7 +495,7 @@ for (const input of document.querySelectorAll('input[name="setting"]')) {
 
 $("try-button").addEventListener("click", tryOn);
 $("again-button").addEventListener("click", tryOn);
-$("example-button").addEventListener("click", startExample);
+$("example-button").addEventListener("click", () => startExample());
 $("reset-button").addEventListener("click", startOver);
 $("start-over").addEventListener("click", startOver);
 
@@ -534,7 +534,7 @@ if (handoff.garment) {
     state.garmentFromShop = true;
     loadGarmentFromUrl(handoff.garment);
 } else if (params.has("example")) {
-    startExample();
+    startExample(false);
 }
 
 render();
