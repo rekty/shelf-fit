@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Shelf Fit — try it on before you buy</title>
+        <meta
+            name="description"
+            content="A fitting room for every shop tab. Send a product from any shop page, add your photo, and see the item on you with Pollinations image editing."
+        />
+        <link rel="stylesheet" href="style.css" />
+        <script
+            src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"
+            defer
+        ></script>
+    </head>
+    <body>
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href="./">Shelf<span>Fit</span></a>
+                <polli-connect
+                    budget="5"
+                    expiry="7"
+                    models="image"
+                    permissions="profile,usage"
+                    label="Sign in with Pollinations"
+                ></polli-connect>
+            </div>
+        </header>
+
+        <main class="shell">
+            <section class="hero">
+                <p class="eyebrow">A fitting room for every shop tab</p>
+                <h1>See it on you before you buy.</h1>
+                <p class="lede">
+                    Right-click any product photo in a shop tab and send it here. Add one
+                    photo of yourself, press <b>Try it on</b>, and get a fitting-room preview
+                    from a Pollinations image model. No keys to paste, no stored photos.
+                </p>
+            </section>
+
+            <div class="layout">
+                <section class="card setup" aria-label="Your setup">
+                    <h2><span class="step">1</span> Add two pictures</h2>
+                    <div class="zones">
+                        <div
+                            id="photo-zone"
+                            class="drop"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Add your photo: click, drop or paste"
+                        >
+                            <img id="photo-preview" alt="Your photo" hidden />
+                            <span id="photo-empty" class="drop-empty">
+                                <b>Your photo</b>
+                                <small>One person, good light. Click, drop or paste.</small>
+                            </span>
+                            <button
+                                id="photo-remove"
+                                class="remove"
+                                type="button"
+                                aria-label="Remove your photo"
+                                hidden
+                            >
+                                ×
+                            </button>
+                            <span class="drop-tag">Picture 1</span>
+                        </div>
+                        <div
+                            id="garment-zone"
+                            class="drop"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Add the garment: click, drop or paste"
+                        >
+                            <img id="garment-preview" alt="The garment" hidden />
+                            <span id="garment-empty" class="drop-empty">
+                                <b>The garment</b>
+                                <small>
+                                    In a shop tab, right-click the product photo and choose
+                                    “Try this on with Shelf Fit”. Or click, drop or paste.
+                                </small>
+                            </span>
+                            <button
+                                id="garment-remove"
+                                class="remove"
+                                type="button"
+                                aria-label="Remove the garment"
+                                hidden
+                            >
+                                ×
+                            </button>
+                            <span class="drop-tag">Picture 2</span>
+                        </div>
+                        <input
+                            id="photo-input"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        />
+                        <input
+                            id="garment-input"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        />
+                    </div>
+                    <p id="shop-note" class="note" hidden></p>
+
+                    <h2 class="second"><span class="step">2</span> Optional details</h2>
+                    <label for="item">Item name</label>
+                    <input
+                        id="item"
+                        type="text"
+                        maxlength="100"
+                        autocomplete="off"
+                        placeholder="e.g. olive green oversized knit sweater"
+                    />
+                    <div class="two">
+                        <div>
+                            <label for="kind">Type</label>
+                            <select id="kind">
+                                <option value="">Auto</option>
+                                <option value="top">Top</option>
+                                <option value="bottom">Bottoms</option>
+                                <option value="dress">Dress or one-piece</option>
+                                <option value="outerwear">Outerwear</option>
+                                <option value="shoes">Shoes</option>
+                                <option value="accessory">Accessory</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="note">Fit note</label>
+                            <input
+                                id="note"
+                                type="text"
+                                maxlength="100"
+                                autocomplete="off"
+                                placeholder="e.g. tuck it in, sleeves rolled"
+                            />
+                        </div>
+                    </div>
+                    <fieldset class="setting">
+                        <legend>Setting</legend>
+                        <div class="chips">
+                            <label class="chip">
+                                <input type="radio" name="setting" value="keep" checked />
+                                <span>Keep my background</span>
+                            </label>
+                            <label class="chip">
+                                <input type="radio" name="setting" value="studio" />
+                                <span>Clean studio</span>
+                            </label>
+                            <label class="chip">
+                                <input type="radio" name="setting" value="street" />
+                                <span>City street</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="row">
+                        <button id="try-button" class="primary" type="button">
+                            Try it on
+                        </button>
+                        <button id="example-button" class="ghost" type="button">
+                            See a recorded example
+                        </button>
+                        <button id="reset-button" class="ghost small" type="button" hidden>
+                            Start over
+                        </button>
+                    </div>
+                    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+                    <ul class="rules">
+                        <li>
+                            Photos are resized in your browser and saved as new JPEGs, so
+                            hidden data such as GPS location is removed.
+                        </li>
+                        <li>
+                            Nothing is stored. Pictures live in this tab only. Reload or
+                            “Start over” clears them.
+                        </li>
+                        <li>
+                            Only Pollinations receives the photos. Your own Pollen balance
+                            pays through Pollinations Connect.
+                        </li>
+                        <li>A preview is a visual guess. It is not a size or fit guarantee.</li>
+                    </ul>
+                </section>
+
+                <section id="result" class="card result" aria-label="Fitting room">
+                    <div class="result-head">
+                        <h2>Fitting room</h2>
+                        <span id="example-tag" class="tag" hidden>Recorded example</span>
+                    </div>
+
+                    <div id="result-empty" class="empty">
+                        <p>Your preview will appear here.</p>
+                        <p class="note">
+                            Add your photo and a garment, connect with Pollinations, then press
+                            <b>Try it on</b>. The first preview can take 20–40 seconds.
+                        </p>
+                    </div>
+
+                    <div id="result-body" hidden>
+                        <div class="shots">
+                            <figure>
+                                <img id="result-before" alt="Before: your photo" />
+                                <figcaption>Before · your photo</figcaption>
+                            </figure>
+                            <figure class="after">
+                                <img id="result-after" alt="After: Shelf Fit preview" />
+                                <figcaption>After · Shelf Fit preview</figcaption>
+                            </figure>
+                        </div>
+                        <div class="row">
+                            <button id="again-button" class="primary small" type="button">
+                                Try again
+                            </button>
+                            <a
+                                id="save-link"
+                                class="ghost small"
+                                download="shelf-fit-preview.png"
+                                href="#"
+                                >Save image</a
+                            >
+                            <button id="start-over" class="ghost small" type="button">
+                                Start over
+                            </button>
+                        </div>
+                        <p id="result-model" class="note">
+                            Model: <code>microsoft/mai-image-2.7-flash</code> · paid from your
+                            own Pollen balance through Pollinations Connect.
+                        </p>
+                        <details class="prompt-box">
+                            <summary>What we sent to the model</summary>
+                            <p id="prompt-text"></p>
+                        </details>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>Try it on before you buy.</span>
+            <a href="https://pollinations.ai/?ref=shelf-fit">Built with Pollinations</a>
+            <a href="https://github.com/pollinations/pollinations/issues/23943">Quest #23943</a>
+            <a href="https://github.com/rekty/shelf-fit">Source and extension</a>
+        </footer>
+
+        <script type="module" src="app.js"></script>
+    </body>
+</html>

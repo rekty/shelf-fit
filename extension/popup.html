@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Shelf Fit</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <main class="panel">
+            <header class="head">
+                <span class="brand">Shelf<span>Fit</span></span>
+                <span class="tag">Try it on before you buy</span>
+            </header>
+
+            <section class="item" aria-label="Item on this page">
+                <img id="thumb" alt="" hidden />
+                <div class="meta">
+                    <p id="title" class="title">Looking at this tab…</p>
+                    <p id="source" class="source"></p>
+                </div>
+            </section>
+
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+
+            <div class="actions">
+                <button id="open-item" class="primary" type="button" disabled>
+                    Open fitting room with this item
+                </button>
+                <button id="open-empty" class="ghost" type="button">
+                    Open an empty fitting room
+                </button>
+            </div>
+
+            <p class="hint">
+                On any shop page, right-click a product photo and choose
+                <b>Try this on with Shelf Fit</b>.
+            </p>
+
+            <footer class="foot">
+                <a
+                    href="https://pollinations.ai/?ref=shelf-fit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Made with pollinations.ai</a
+                >
+                <a
+                    href="https://github.com/pollinations/pollinations/issues/23943"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Quest #23943</a
+                >
+            </footer>
+        </main>
+        <script type="module" src="popup.js"></script>
+    </body>
+</html>

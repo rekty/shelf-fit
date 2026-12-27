@@ -1,0 +1,9 @@
+{
+    "name": "shelf-fit",
+    "private": true,
+    "type": "module",
+    "description": "Try it on before you buy: a fitting room for every shop tab, with Pollinations. Built for quest #23943.",
+    "scripts": {
+        "test": "node --test"
+    }
+}
